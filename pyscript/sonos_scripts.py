@@ -621,11 +621,11 @@ def get_lucky_station():
         get_media_content_id("10s-hits"),
         get_media_content_id("00s-hits"),
         get_media_content_id("top-100-listen"),
-        get_media_content_id("New Music Daily"),
+        #get_media_content_id("New Music Daily"),
        ]
        
     if month in [11, 12]:
-        stations_to_choose_from += [get_media_content_id("Julehits")]
+        stations_to_choose_from += [get_media_content_id("dansk-jul")]
        
     if hour < 10:
         stations_to_choose_from += [get_media_content_id("chillout-lounge")]
@@ -1474,11 +1474,7 @@ async def set_default_media():
     Updates the scene yaml which sets the default media (kokken_paused_and_set_to_default_media)
     """
     possible_defaults = [f"Internet radio/preset/{s}" for s in range(1,11)]
-    possible_defaults += [get_media_content_id("New Music Daily")]
-    #possible_defaults += [get_media_content_id("Radio 100")]
-    #possible_defaults += [get_media_content_id("The Voice")]
-    #possible_defaults += [get_media_content_id("NOVA")]
-    #possible_defaults += [get_media_content_id("myROCK")]
+    #possible_defaults += [get_media_content_id("New Music Daily")]
 
     possible_defaults += ["the-voice"]
     possible_defaults += ["radio-100"]
