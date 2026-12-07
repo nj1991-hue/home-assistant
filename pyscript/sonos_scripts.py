@@ -828,9 +828,15 @@ async def start_npo_radio_2_commercial_break():
     hour = now.hour
     minute = now.minute
     weekday = now.weekday()
+    day = now.day
+    month = now.month
 
     if hour >= 19 and 25 < minute < 45:
         log.info("Not starting half-hour commercial break because the time is past 19:00")
+    elif month == 12 and day >= 25 and 25 < minute < 45:
+        log.info("Not starting half-hour commercial break because the top2000 is running")
+    elif month == 12 and day == 31 and hour == 23:
+        log.info("Not starting commercial break because it is newyear and Bohemian Rapshody is playing") 
     else:
         if npo_radio_2_is_playing():
             interval = 30

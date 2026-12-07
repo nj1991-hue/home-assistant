@@ -554,7 +554,7 @@ def reset_album_added_to_queue_when_media_content_id_changes():
 
 @state_trigger("media_player.kokken.queue_position")
 def reset_album_added_to_queue_when_queue_position_changes():
-    queue_position = getattr(media_player.kokken, "queue_position")
+    queue_position = getattr(media_player.kokken, "queue_position", None)
     if queue_position and queue_position >= float(input_number.next_album_queue_id):
         input_boolean.turn_off(entity_id="input_boolean.album_added_to_queue")
 
