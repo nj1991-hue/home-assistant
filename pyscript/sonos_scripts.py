@@ -59,7 +59,7 @@ def refresh_sonos_media():
         
     art_attrs["lucky-station"] = "/local/buddha_lucky.png?v1"
 
-    media_attrs["NJ16"]= "x-rincon-mp3radio://http://192.168.1.140:8000/nj16.mp3"
+    media_attrs["NJ16"]= "x-rincon-mp3radio://http://192.168.1.20:8000/nj16.mp3"
     art_attrs["NJ16"] = "/local/nj16_logo_v5.jpeg?v1"
 
     for channel_id,thumbnail in get_radiogarden_media().items():
@@ -181,7 +181,7 @@ def is_aurral_slug(slug):
         return False
 
 def is_aurral_media_content_id(media_content_id):
-    if "192.168.1.140:3002" in media_content_id:
+    if "192.168.1.20:3002" in media_content_id:
         return True
     else:
         return False

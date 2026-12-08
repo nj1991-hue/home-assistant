@@ -287,7 +287,7 @@
           },
           "double_tap_action": {
             "action": "url",
-            "url_path": "[[[\n  const film = entity?.attributes?.results?.[variables.number - 1];\n  return film\n    ? `http://192.168.1.140:7878/add/new?term=tmdb:${film.id}`\n    : '';\n]]]\n"
+            "url_path": "[[[\n  const film = entity?.attributes?.results?.[variables.number - 1];\n  return film\n    ? `http://192.168.1.20:7878/add/new?term=tmdb:${film.id}`\n    : '';\n]]]\n"
           },
           "custom_fields": {
             "rating": "[[[\n  const film = entity?.attributes?.results?.[variables.number - 1];\n  return film ? `★ ${film.imdb_rating}` : '';\n]]]\n"

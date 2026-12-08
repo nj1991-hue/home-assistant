@@ -549,7 +549,7 @@ def play_aurral_playlist_on_sonos(entity_id, name, enqueue=None, shuffle=False):
 @state_trigger("media_player.kokken.media_content_id")
 def reset_album_added_to_queue_when_media_content_id_changes():
     media_content_id = getattr(media_player.kokken, "media_content_id", "")
-    if "192.168.1.140:3002" not in media_content_id:
+    if "192.168.1.20:3002" not in media_content_id:
         input_boolean.turn_off(entity_id="input_boolean.album_added_to_queue")
 
 @state_trigger("media_player.kokken.queue_position")
