@@ -49,6 +49,7 @@ logger:
   default: info
   logs:
     custom_components.pyscript: info
+    #homeassistant.components.shell_command: debug
     #homeassistant.components.roomba: debug
 
 recorder:

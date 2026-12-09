@@ -2666,7 +2666,7 @@
                       "type": "custom:button-card",
                       "template": "audiostream_button",
                       "variables": {
-                        "slug": "NJ16"
+                        "slug": "nj16"
                       },
                       "grid_options": {
                         "columns": 3

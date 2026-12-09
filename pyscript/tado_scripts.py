@@ -195,10 +195,11 @@ def set_tado_temperature_according_to_schedule(old_value = None):
 
     home_state = input_text.home_state.lower()
 
-    if "away" in old_home_state and "away" not in home_state:
-        change_presence_to_home()
-    elif "away" not in old_home_state and "away" in home_state:
-        change_presence_to_away()
+    # Disabled because I was getting rate-limited here...
+    #if "away" in old_home_state and "away" not in home_state:
+    #    change_presence_to_home()
+    #elif "away" not in old_home_state and "away" in home_state:
+    #    change_presence_to_away()
 
     entity_dict = get_entity_dict()
     for thermostat in entity_dict.keys():
@@ -461,13 +462,20 @@ async def adjust_offset(var_name = None):
                 )
                 
                 increment_request_counter()
-                service.call("shell_command", 
+                result = service.call("shell_command", 
                              "set_temperature_offset", 
                               blocking=True, 
+                              return_response=True,
                               device=device_id,
                               offset=correct_offset,
                               home_id = pyscript.config["global"]["tado_home_id"]
                               )
+                rc = result["returncode"]
+                if rc == 0:
+                    log.info(f"Offset set on {device_id} in {room_name}, rc={rc}, stdout={result['stdout']!r}")
+                else:
+                    log.warning(f"Setting offset on {device_id} in {room_name} returned rc={rc}, stdout={result['stdout']!r}, stderr={result['stderr']!r}")
+                    
             else:
                 log.debug(f"No action needed; Current offset = {current_offset} and correct offset = {correct_offset}")
 

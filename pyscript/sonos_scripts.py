@@ -59,8 +59,8 @@ def refresh_sonos_media():
         
     art_attrs["lucky-station"] = "/local/buddha_lucky.png?v1"
 
-    media_attrs["NJ16"]= "x-rincon-mp3radio://http://192.168.1.20:8000/nj16.mp3"
-    art_attrs["NJ16"] = "/local/nj16_logo_v5.jpeg?v1"
+    media_attrs["nj16"]= "x-rincon-mp3radio://http://192.168.1.20:8000/nj16.mp3"
+    art_attrs["nj16"] = "/local/nj16_logo_v5.jpeg?v1"
 
     for channel_id,thumbnail in get_radiogarden_media().items():
         title = get_radiogarden_channel_name(channel_id)
@@ -1490,7 +1490,7 @@ async def set_default_media():
     possible_defaults += ["flow"]
     possible_defaults += ["radio-soft-modern"]
     possible_defaults += ["radio-soft-classic"]
-    possible_defaults += ["NJ16"]
+    possible_defaults += ["nj16"]
     
     # This is how to add DAB presets
     #possible_defaults += ["DAB/preset/1"] # Radio SOLO

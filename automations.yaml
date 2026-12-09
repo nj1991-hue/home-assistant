@@ -1215,14 +1215,14 @@
     data: {}
   mode: single
 - id: '1767702250196'
-  alias: stop_sheldon
+  alias: stop_sheldon_when_sonos_starts_playing
   description: ''
   triggers:
   - trigger: state
     entity_id:
-    - input_text.home_state
-    from:
-    - Away
+    - binary_sensor.sonos_is_playing
+    to:
+    - 'on'
   conditions:
   - condition: state
     entity_id: vacuum.sheldon
@@ -1700,5 +1700,28 @@
     metadata: {}
     target:
       entity_id: vacuum.muis
+    data: {}
+  mode: single
+- id: '1796734846310'
+  alias: stop_sheldon_when_someone_gets_home
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - input_text.home_state
+    from:
+    - Away
+    enabled: true
+  conditions:
+  - condition: state
+    entity_id: vacuum.sheldon
+    state:
+    - paused
+    - docked
+  actions:
+  - action: vacuum.stop
+    metadata: {}
+    target:
+      entity_id: vacuum.sheldon
     data: {}
   mode: single
