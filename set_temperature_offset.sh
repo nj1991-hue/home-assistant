@@ -39,8 +39,10 @@ HTTP_STATUS=$(curl -s -w "%{http_code}" -o "$TEMP_FILE" \
 if [ "$HTTP_STATUS" -eq 200 ] || [ "$HTTP_STATUS" -eq 204 ]; then
   echo "Successfully updated tado device offset"
   rm "$TEMP_FILE"
+  exit 0
 else
   echo "Failed to set device offset. HTTP status code: $HTTP_STATUS"
   cat "$TEMP_FILE"
   rm "$TEMP_FILE"
+  exit 1
 fi

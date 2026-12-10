@@ -1725,3 +1725,23 @@
       entity_id: vacuum.sheldon
     data: {}
   mode: single
+- id: '1796827642578'
+  alias: stop_sheldon_when_it_docks
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - vacuum.sheldon
+    to:
+    - docked
+    - paused
+  conditions:
+  - condition: template
+    value_template: '{{ "home" in states("input_text.home_state").lower() }}'
+  actions:
+  - action: vacuum.stop
+    metadata: {}
+    target:
+      entity_id: vacuum.sheldon
+    data: {}
+  mode: single
