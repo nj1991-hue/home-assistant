@@ -3187,7 +3187,7 @@
                       "show_icon": true,
                       "tap_action": {
                         "action": "call-service",
-                        "service": "pyscript.sync_music_assistant_library"
+                        "service": "pyscript.update_aurral_metadata"
                       },
                       "icon": "mdi:refresh",
                       "grid_options": {
