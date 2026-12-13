@@ -451,6 +451,11 @@ async def adjust_offset(var_name = None):
 
             correct_offset = round(real_temperature - tado_temperature, 1)
             current_offset = device["temperatureOffset"]
+            
+            if correct_offset < -10:
+                correct_offset = -10
+            if correct_offset > 10:
+                correct_offset = 10
 
             tado_entity = entity_dict[room_name]
             if (

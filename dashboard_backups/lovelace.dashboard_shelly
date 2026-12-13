@@ -2967,7 +2967,7 @@
                     "default"
                   ],
                   "slide_to_close_distance": "40000",
-                  "close_on_click": true,
+                  "close_on_click": false,
                   "background_update": false,
                   "close_by_clicking_outside": true,
                   "show_header": true,
@@ -3310,6 +3310,11 @@
                       "condition": "state",
                       "entity": "input_text.aurral_status",
                       "state_not": "OK"
+                    },
+                    {
+                      "condition": "state",
+                      "entity": "binary_sensor.dab_radio_ok",
+                      "state": "on"
                     }
                   ]
                 },
@@ -3339,7 +3344,14 @@
                   },
                   "grid_options": {
                     "columns": 4
-                  }
+                  },
+                  "visibility": [
+                    {
+                      "condition": "state",
+                      "entity": "binary_sensor.dab_radio_ok",
+                      "state": "on"
+                    }
+                  ]
                 },
                 {
                   "type": "custom:button-card",
@@ -3375,6 +3387,11 @@
                       "condition": "state",
                       "entity": "input_text.aurral_status",
                       "state_not": "OK"
+                    },
+                    {
+                      "condition": "state",
+                      "entity": "binary_sensor.dab_radio_ok",
+                      "state": "on"
                     }
                   ]
                 }
@@ -3413,11 +3430,6 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "condition": "state",
-                  "entity": "binary_sensor.dab_radio_ok",
-                  "state": "on"
                 }
               ]
             },

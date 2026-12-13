@@ -453,7 +453,9 @@ def _play_songs_on_sonos(entity_id, songs, enqueue=None, shuffle=False):
         log.warning(f"Aurral: {entity_id} refused every track (is aurral_stream_url set to the proxy?)")
         return
     service.call("sonos", "play_queue", blocking=True, entity_id=entity_id, queue_position=0)
-    input_boolean.turn_off(entity_id="input_boolean.allow_sonos_popup_on_shelly")
+    if not enqueue:
+        input_boolean.turn_off(entity_id="input_boolean.allow_sonos_popup_on_shelly")
+        input_boolean.turn_off(entity_id="input_boolean.allow_apple_music_popup_on_shelly")
 
     # Let the (group) speaker actually start before adding more: while it is still
     # switching, Sonos can reject AddURIToQueue.
