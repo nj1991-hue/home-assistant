@@ -459,7 +459,7 @@ async def adjust_offset(var_name = None):
 
             tado_entity = entity_dict[room_name]
             if (
-                abs(correct_offset - current_offset) > 0.5
+                abs(correct_offset - current_offset) > 0.2
                 and tado_entity == "heat"
             ):
                 log.info(
