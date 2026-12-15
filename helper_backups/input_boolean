@@ -41,6 +41,10 @@
       {
         "id": "resume_npo_radio_2_after_commercials_is_true_anywhere",
         "name": "resume_npo_radio_2_after_commercials_is_true_anywhere"
+      },
+      {
+        "id": "allow_aurral_popup_on_shelly",
+        "name": "allow_aurral_popup_on_shelly"
       }
     ]
   }

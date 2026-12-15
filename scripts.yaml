@@ -793,18 +793,18 @@ disallow_apple_music_popup_on_shelly:
   - action: input_boolean.turn_off
     metadata: {}
     target:
-      entity_id: input_boolean.allow_apple_music_popup_on_shelly
+      entity_id: input_boolean.allow_aurral_popup_on_shelly
     data: {}
-  alias: disallow_apple_music_popup_on_shelly
+  alias: disallow_aurral_popup_on_shelly
   description: ''
 allow_apple_music_popup_on_shelly_2:
   sequence:
   - action: input_boolean.turn_on
     metadata: {}
     target:
-      entity_id: input_boolean.allow_apple_music_popup_on_shelly
+      entity_id: input_boolean.allow_aurral_popup_on_shelly
     data: {}
-  alias: allow_apple_music_popup_on_shelly
+  alias: allow_aurral_popup_on_shelly
   description: ''
 disallow_radio_popup_on_shelly:
   sequence:

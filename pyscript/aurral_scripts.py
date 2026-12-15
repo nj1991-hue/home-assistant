@@ -76,6 +76,7 @@ import secrets
 from urllib.parse import quote, urlencode
 
 state.persist("pyscript.aurral_metadata")
+state.persist("pyscript.aurral_playlist_name")
 
 COVER_DIR = "/config/www/aurral"
 COVER_SIZE = 600
@@ -455,7 +456,7 @@ def _play_songs_on_sonos(entity_id, songs, enqueue=None, shuffle=False):
     service.call("sonos", "play_queue", blocking=True, entity_id=entity_id, queue_position=0)
     if not enqueue:
         input_boolean.turn_off(entity_id="input_boolean.allow_sonos_popup_on_shelly")
-        input_boolean.turn_off(entity_id="input_boolean.allow_apple_music_popup_on_shelly")
+        input_boolean.turn_off(entity_id="input_boolean.allow_aurral_popup_on_shelly")
 
     # Let the (group) speaker actually start before adding more: while it is still
     # switching, Sonos can reject AddURIToQueue.
@@ -483,6 +484,13 @@ def _add_to_queue(entity_id, urls):
     # (HA's queue_size attribute only refreshes on the next playback event, so don't log it here.)
     log.info(f"Aurral: added {added} of {len(urls)} tracks to the queue of {entity_id}")
 
+def set_aurral_playlist_name(entity_id, name):
+
+    attrs = state.getattr("pyscript.aurral_playlist_name") or {}
+    for grouped_entity_id in state.getattr(entity_id).get("group_members", []):
+        attrs[grouped_entity_id] = name
+        
+    state.set("pyscript.aurral_playlist_name", "ok", attrs)
 
 @service
 def play_aurral_on_sonos(entity_id, item, enqueue=None, shuffle=False):
@@ -514,7 +522,7 @@ def play_aurral_on_sonos(entity_id, item, enqueue=None, shuffle=False):
         input_boolean.turn_off(entity_id="input_boolean.album_added_to_queue")
         input_number.set_value(entity_id="input_number.next_album_queue_id", value=0)
         name = metadata.get(f"{item}_name", "")
-        input_text.set_value(entity_id="input_text.aurral_playlist_name", value=name)
+        set_aurral_playlist_name(entity_id, name)
 
     _play_songs_on_sonos(entity_id, songs, enqueue, shuffle)
         

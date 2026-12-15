@@ -186,11 +186,14 @@ def is_aurral_media_content_id(media_content_id):
     else:
         return False
     
+def get_aurral_playlist_name(entity_id):
+    attrs = state.getattr("pyscript.aurral_playlist_name")
+    return attrs[entity_id]
 
-def get_media_name(media_content_id):
+def get_media_name(media_content_id, entity_id = None):
     
     if is_aurral_media_content_id(media_content_id):
-        return str(input_text.aurral_playlist_name)
+        return get_aurral_playlist_name(entity_id)
         
     if is_aurral_slug(media_content_id):
         aurral_media = state.getattr("pyscript.aurral_metadata")
@@ -200,10 +203,10 @@ def get_media_name(media_content_id):
     sonos_media_inverted = {v:k for k,v in state.getattr("pyscript.sonos_media_content_ids").items()}
     return sonos_media_inverted[media_content_id]
 
-def get_media_art_url(media_content_id):
+def get_media_art_url(media_content_id, entity_id):
     sonos_art_urls = state.getattr("pyscript.sonos_art_urls")
     
-    return sonos_art_urls.get(get_media_name(media_content_id))
+    return sonos_art_urls.get(get_media_name(media_content_id, entity_id=entity_id))
     
 
 def get_media_player(entity_id):
@@ -246,11 +249,11 @@ def get_media_players():
         
     media_players_to_return = []
     
-    for media_player in media_players:
-        group_members = getattr(media_player, "group_members", [])
-        if media_player.entity_id not in media_players_accounted_for:
-            media_players_accounted_for.append(media_player.entity_id)
-            media_players_to_return.append(media_player)
+    for media_player_obj in media_players:
+        group_members = getattr(media_player_obj, "group_members", [])
+        if media_player_obj.entity_id not in media_players_accounted_for:
+            media_players_accounted_for.append(media_player_obj.entity_id)
+            media_players_to_return.append(media_player_obj)
             
         for grouped_media_player in group_members:
             if grouped_media_player not in media_players_accounted_for:
@@ -453,13 +456,13 @@ def set_sonos_meta_data(entity_ids):
                     break
         
         if "mp3radio" in sonos_media_content_id and not media_header:
-            media_header = get_media_name(sonos_media_content_id)
+            media_header = get_media_name(sonos_media_content_id, entity_id=entity_id)
 
         if "aac://" in sonos_media_content_id and not media_header:
-            media_header = get_media_name(sonos_media_content_id.replace("aac://", "x-rincon-mp3radio://"))
+            media_header = get_media_name(sonos_media_content_id.replace("aac://", "x-rincon-mp3radio://"), entity_id=entity_id)
             
         if is_aurral_media_content_id(sonos_media_content_id) and not media_header:
-            media_header = input_text.aurral_playlist_name
+            media_header = get_aurral_playlist_name(entity_id)
 
         if not media_header:
             media_header = sonos_media_channel or sonos_media_playlist or sonos_source or "???"
@@ -470,7 +473,7 @@ def set_sonos_meta_data(entity_ids):
         if not media_subtitle:
             media_subtitle = sonos_media_title or "-"
     
-        if get_resume_npo_radio_2_after_commercials(entity_id) and media_header == get_media_name(input_text.npo_radio_2_filler_playlist_id):
+        if get_resume_npo_radio_2_after_commercials(entity_id) and media_header == get_media_name(input_text.npo_radio_2_filler_playlist_id, entity_id=entity_id):
             media_header = "NPO Radio 2 (Reklame)"
             
         set_media_metadata_attributes(
@@ -582,10 +585,10 @@ def set_sonos_art(entity_id):
         
 
     if "mp3radio" in sonos_media_content_id and not art_url:
-        art_url = get_media_art_url(sonos_media_content_id)
+        art_url = get_media_art_url(sonos_media_content_id, entity_id)
 
     if "aac://" in sonos_media_content_id and not art_url:
-        art_url = get_media_art_url(sonos_media_content_id.replace("aac://", "x-rincon-mp3radio://"))
+        art_url = get_media_art_url(sonos_media_content_id.replace("aac://", "x-rincon-mp3radio://"), entity_id)
         
         
 
@@ -961,7 +964,7 @@ async def switch_to_playlist_on_commercial_break(value=None, old_value=None):
 
 def get_media_playlist(media_player_obj):
     if is_aurral_media_content_id(getattr(media_player_obj, "media_content_id", "")):
-        return str(input_text.aurral_playlist_name)
+        return get_aurral_playlist_name(media_player_obj.entity_id)
     else:
         return getattr(media_player_obj,"media_playlist", None) or getattr(media_player_obj,"media_channel", None)
 
@@ -1424,7 +1427,7 @@ def play_music_assistant_on_sonos(entity_id, album, enqueue=None):
             media_id = media_id, 
             enqueue=enqueue
         )
-        input_boolean.turn_off(entity_id="input_boolean.allow_apple_music_popup_on_shelly")
+        input_boolean.turn_off(entity_id="input_boolean.allow_aurral_popup_on_shelly")
         input_boolean.turn_on(entity_id="input_boolean.album_added_to_queue")
         input_text.set_value(entity_id="input_text.next_album", value=album)
     else:
@@ -1442,7 +1445,7 @@ def play_music_assistant_on_sonos(entity_id, album, enqueue=None):
             media_content_type="music"
         )
         
-        input_boolean.turn_off(entity_id="input_boolean.allow_apple_music_popup_on_shelly")
+        input_boolean.turn_off(entity_id="input_boolean.allow_aurral_popup_on_shelly")
     
 @pyscript_compile
 def update_scene_file(media_content_id, media_content_type):

@@ -480,7 +480,7 @@
     timeout: '10'
   - data:
       value: '{{ [( (state_attr(trigger.entity_id,''volume_level'') | float) * 100.0)
-        | int, 20]|min }}
+        | int, 100]|min }}
 
         '
     target:

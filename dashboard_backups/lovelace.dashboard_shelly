@@ -1286,6 +1286,7 @@
                       "type": "custom:bubble-card",
                       "card_type": "button",
                       "entity": "input_number.kokken_volume",
+                      "max_value": 20,
                       "button_type": "slider",
                       "name": "Køkken",
                       "icon": "mdi:speaker",
@@ -1343,6 +1344,7 @@
                       "type": "custom:bubble-card",
                       "card_type": "button",
                       "entity": "input_number.spisestue_volume",
+                      "max_value": 20,
                       "button_type": "slider",
                       "name": "Spisestue",
                       "icon": "mdi:speaker-play",
@@ -1418,6 +1420,7 @@
                       "type": "custom:bubble-card",
                       "card_type": "button",
                       "entity": "input_number.entre_volume",
+                      "max_value": 20,
                       "button_type": "slider",
                       "name": "Entré",
                       "icon": "mdi:speaker",
@@ -1489,6 +1492,7 @@
                       "type": "custom:bubble-card",
                       "card_type": "button",
                       "entity": "input_number.stue_volume",
+                      "max_value": 20,
                       "button_type": "slider",
                       "name": "Stue",
                       "icon": "mdi:speaker",
@@ -2354,13 +2358,13 @@
                   "auto_close": "300000",
                   "open_action": {
                     "action": "perform-action",
-                    "perform_action": "script.allow_apple_music_popup_on_shelly_2",
+                    "perform_action": "script.allow_aurral_popup_on_shelly",
                     "target": {}
                   },
                   "trigger": [
                     {
                       "condition": "state",
-                      "entity": "input_boolean.allow_apple_music_popup_on_shelly",
+                      "entity": "input_boolean.allow_aurral_popup_on_shelly",
                       "state": "on"
                     },
                     {
@@ -2383,7 +2387,7 @@
                   ],
                   "close_action": {
                     "action": "perform-action",
-                    "perform_action": "script.disallow_apple_music_popup_on_shelly",
+                    "perform_action": "script.disallow_aurral_popup_on_shelly",
                     "target": {}
                   },
                   "cards": [
@@ -2995,7 +2999,7 @@
                   "trigger": [
                     {
                       "condition": "state",
-                      "entity": "input_boolean.allow_apple_music_popup_on_shelly",
+                      "entity": "input_boolean.allow_aurral_popup_on_shelly",
                       "state": "on"
                     },
                     {
