@@ -1319,17 +1319,6 @@ def handle_radio_playback(trigger_entity_id):
                 else:
                     play_dab_preset("Internet radio/preset/2") # NPO Radio 2
 
-            elif default_radio_station == "Random album":
-            
-                if weekday in [5, 6]: # weekend
-                    play_dab_preset("Internet radio/preset/5") # Paradise radio
-                else:
-                    if input_text.apple_music_provider_status == "OK":
-                        music_assistant.play_media(entity_id= "media_player.argon_radio_2i_305890754e1c_3", media_id = pyscript.music_assistant_metadata.random_album_uri)
-                        return
-                    else:
-                        play_dab_preset("Internet radio/preset/5") # Paradise radio
-
             elif default_radio_station == "Random station":
                 station_to_play=random.choice([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
                 play_dab_preset(f"Internet radio/preset/{station_to_play}")
@@ -1343,21 +1332,12 @@ def handle_radio_playback(trigger_entity_id):
 
             input_text.reset_radio = "False"
         else:
-            if input_text.last_dab_radio_source == "Local Music" and input_text.apple_music_provider_status == "OK":
-                log.info("Resuming Music Assistant playback")
-                media_player.media_play(entity_id="media_player.argon_radio_2i_305890754e1c_3")
-                return
-            else:
-                log.info("Turning on radio")
-                media_player.turn_on(entity_id="media_player.argon_radio_2i_305890754e1c")
+            log.info("Turning on radio")
+            media_player.turn_on(entity_id="media_player.argon_radio_2i_305890754e1c")
         
         dab_source = wait_for(media_player.argon_radio_2i_305890754e1c, "source", "is_not", None)
         
         log.info(f"Obtained DAB source: {dab_source}")
-        
-        if media_player.argon_radio_2i_305890754e1c.media_title == getattr(media_player.argon_radio_2i_305890754e1c_3, "media_title", ""):
-            log.info("DAB radio is playing Music Assistant. Returning")
-            return
         
         dab_source = media_player.argon_radio_2i_305890754e1c.source
         if dab_source != "Internet radio" and dab_source != "DAB":
@@ -1395,58 +1375,6 @@ def handle_radio_playback(trigger_entity_id):
         group_if_same_content()
     
 
-# Turned off because this is now aurral-based
-#@state_trigger("media_player.argon_radio_2i_305890754e1c")
-#@state_trigger("media_player.argon_radio_2i_305890754e1c.media_content_id")
-#@state_trigger("media_player.argon_radio_2i_305890754e1c_3.media_content_id")
-def reset_album_added_to_queue():
-    if media_player.argon_radio_2i_305890754e1c != "playing":
-        input_boolean.turn_off(entity_id="input_boolean.album_added_to_queue")
-    elif getattr(media_player.argon_radio_2i_305890754e1c, "source", "") != "Local Music":
-        input_boolean.turn_off(entity_id="input_boolean.album_added_to_queue")
-    else:
-        album_name = getattr(media_player.argon_radio_2i_305890754e1c_3, "media_album_name", "")
-        next_album_name=getattr(pyscript.music_assistant_metadata, input_text.next_album + "_name")
-        
-        if album_name == next_album_name:
-            input_boolean.turn_off(entity_id="input_boolean.album_added_to_queue")
-            
-
-@service
-def play_music_assistant_on_sonos(entity_id, album, enqueue=None):
-    
-    # We use task.unique because the wait_for() call sometimes takes a while.
-    task.unique(f"play_music_assistant_on_sonos_{entity_id}")
-
-    media_id = getattr(pyscript.music_assistant_metadata, album+ "_uri")
-    timer.start(entity_id= "timer.radio_turned_on_by_automation")
-    
-    if enqueue and media_player.argon_radio_2i_305890754e1c_3 == "playing":
-        music_assistant.play_media(
-            entity_id="media_player.argon_radio_2i_305890754e1c_3",
-            media_id = media_id, 
-            enqueue=enqueue
-        )
-        input_boolean.turn_off(entity_id="input_boolean.allow_aurral_popup_on_shelly")
-        input_boolean.turn_on(entity_id="input_boolean.album_added_to_queue")
-        input_text.set_value(entity_id="input_text.next_album", value=album)
-    else:
-        music_assistant.play_media(
-            entity_id="media_player.argon_radio_2i_305890754e1c_3",
-            media_id = media_id
-        )
-        input_boolean.turn_off(entity_id="input_boolean.album_added_to_queue")
-            
-        wait_for(media_player.argon_radio_2i_305890754e1c_3, "state", "is", "playing", timeout = 60)
-    
-        script.force_play_media(
-            target_media_player=entity_id,
-            media_content_id="x-rincon-stream:RINCON_804AF2CAFA8001400",
-            media_content_type="music"
-        )
-        
-        input_boolean.turn_off(entity_id="input_boolean.allow_aurral_popup_on_shelly")
-    
 @pyscript_compile
 def update_scene_file(media_content_id, media_content_type):
     SCENES_FILE = "/config/scenes.yaml"

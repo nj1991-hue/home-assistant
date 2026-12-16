@@ -47,33 +47,26 @@ def pause_or_play(media_player_obj, mute_instead_of_pause = False):
 def play_next_song_or_station(media_player_obj, inverse=False):
     
     if "x-rincon-stream:RINCON_804AF2CAFA8001400" in media_player_obj.media_content_id:
+        log.info("Playing next radio station")
+        current_preset = media_player.argon_radio_2i_305890754e1c.media_content_id
 
-        if media_player.argon_radio_2i_305890754e1c.source == "Local Music":
+        if current_preset.startswith("Internet radio/preset"):
+            current_preset_number = int(current_preset.split("/")[-1])
+            
             if inverse:
-                media_player.media_previous_track(entity_id="media_player.argon_radio_2i_305890754e1c_3")
-            else:
-                media_player.media_next_track(entity_id="media_player.argon_radio_2i_305890754e1c_3")
-        else:
-            log.info("Playing next radio station")
-            current_preset = media_player.argon_radio_2i_305890754e1c.media_content_id
-    
-            if current_preset.startswith("Internet radio/preset"):
-                current_preset_number = int(current_preset.split("/")[-1])
-                
-                if inverse:
-                    if current_preset_number == 1:
-                        next_preset_number = 10
-                    else:
-                        next_preset_number = current_preset_number - 1
+                if current_preset_number == 1:
+                    next_preset_number = 10
                 else:
-                    if current_preset_number < 10:
-                        next_preset_number = current_preset_number + 1
-                    else:
-                        next_preset_number = 1
-                    
-                play_dab_preset(f"Internet radio/preset/{next_preset_number}")
+                    next_preset_number = current_preset_number - 1
             else:
-                play_dab_preset(f"Internet radio/preset/1")
+                if current_preset_number < 10:
+                    next_preset_number = current_preset_number + 1
+                else:
+                    next_preset_number = 1
+                
+            play_dab_preset(f"Internet radio/preset/{next_preset_number}")
+        else:
+            play_dab_preset(f"Internet radio/preset/1")
     else:
         if inverse:
             media_player.media_previous_track(entity_id=media_player_obj.entity_id)
