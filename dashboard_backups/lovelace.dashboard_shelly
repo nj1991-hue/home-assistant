@@ -2407,6 +2407,17 @@
                     },
                     {
                       "type": "custom:button-card",
+                      "template": "aurral_button",
+                      "variables": {
+                        "item": "playlist_trending",
+                        "shuffle": true
+                      },
+                      "grid_options": {
+                        "columns": 3
+                      }
+                    },
+                    {
+                      "type": "custom:button-card",
                       "template": "audiostream_button",
                       "variables": {
                         "slug": "nj16"
