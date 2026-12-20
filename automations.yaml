@@ -1728,3 +1728,22 @@
       entity_id: vacuum.sheldon
     data: {}
   mode: single
+- id: '1797708240915'
+  alias: make_sure_dab_radio_is_muted
+  description: ''
+  triggers:
+  - trigger: time_pattern
+    minutes: /2
+  conditions:
+  - condition: numeric_state
+    entity_id: media_player.argon_radio_2i_305890754e1c
+    attribute: volume_level
+    above: 0
+  actions:
+  - action: media_player.volume_set
+    metadata: {}
+    target:
+      entity_id: media_player.argon_radio_2i_305890754e1c
+    data:
+      volume_level: 0
+  mode: single
